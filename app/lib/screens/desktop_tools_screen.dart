@@ -256,7 +256,7 @@ class _DesktopToolsScreenState extends State<DesktopToolsScreen> {
                 borderRadius: BorderRadius.circular(DroidTheme.radiusMd),
                 child: child,
               ),
-              onReorderItem: (oldIndex, newIndex) {
+              onReorder: (oldIndex, newIndex) {
                 final next = [..._dockPackages];
                 final value = next.removeAt(oldIndex);
                 next.insert(newIndex, value);
