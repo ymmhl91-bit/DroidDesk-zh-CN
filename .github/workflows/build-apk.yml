@@ -41,13 +41,14 @@ jobs:
           KEYSTORE_B64: ${{ secrets.DROIDDESK_KEYSTORE_BASE64 }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > release.p12
+            echo "$KEYSTORE_B64" | base64 -d > app/release.p12
             cat > key.properties <<EOF
           storeFile=release.p12
           storePassword=${{ secrets.DROIDDESK_KEYSTORE_PASSWORD }}
           keyAlias=droiddesk
           keyPassword=${{ secrets.DROIDDESK_KEY_PASSWORD }}
           EOF
+            ls -l app/release.p12
             echo "Signing configured."
           else
             echo "::warning::No keystore secret found — building with debug signing."
